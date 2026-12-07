@@ -1,0 +1,54 @@
+[
+  {
+    "testCase": "namespaces-035",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-037",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-100",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-101",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-102",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-103",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-104",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-105",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-106",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-107",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-108",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-124",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "namespaces-125",
+    "outcome": "parse-failed"
+  }
+]

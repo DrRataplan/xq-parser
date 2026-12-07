@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "testCase": "subtyping-132",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "subtyping-133",
+    "outcome": "parse-failed"
+  }
+]

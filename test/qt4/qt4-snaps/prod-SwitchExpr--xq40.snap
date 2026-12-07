@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "testCase": "switch-411",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-420",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-421",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-422",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-424",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-921",
+    "outcome": "parse-failed"
+  }
+]

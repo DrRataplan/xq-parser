@@ -1,1 +1,6 @@
-[]
+[
+  {
+    "testCase": "fn-lang-36",
+    "outcome": "parse-failed"
+  }
+]
