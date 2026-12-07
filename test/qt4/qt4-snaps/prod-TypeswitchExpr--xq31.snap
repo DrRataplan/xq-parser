@@ -29,6 +29,10 @@
     "outcome": "parse-failed"
   },
   {
+    "testCase": "typeswitch-40-008",
+    "outcome": "parse-failed"
+  },
+  {
     "testCase": "typeswitch-40-011",
     "outcome": "parse-failed"
   },
@@ -46,6 +50,22 @@
   },
   {
     "testCase": "typeswitch-40-015",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "typeswitch-40-020",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "typeswitch-40-021",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "typeswitch-40-022",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "typeswitch-40-024",
     "outcome": "parse-failed"
   }
 ]

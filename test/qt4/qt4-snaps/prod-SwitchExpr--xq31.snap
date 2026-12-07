@@ -20,6 +20,34 @@
     "outcome": "parse-failed"
   },
   {
+    "testCase": "switch-410",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-411",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-412",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-420",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-421",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-422",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-424",
+    "outcome": "parse-failed"
+  },
+  {
     "testCase": "switch-910",
     "outcome": "parse-failed"
   },
@@ -57,6 +85,10 @@
   },
   {
     "testCase": "switch-920",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "switch-921",
     "outcome": "parse-failed"
   },
   {

@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "testCase": "cast-record-010",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "cast-record-011",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "cast-record-012",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "cast-record-013",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "cast-record-910",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "cast-record-911",
+    "outcome": "parse-failed"
+  }
+]
