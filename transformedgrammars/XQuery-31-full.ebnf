@@ -25,7 +25,7 @@ SchemaPrefix ::= 'namespace' NCName '=' | 'default' 'element' 'namespace'
 ModuleImport ::= 'import' 'module' ( 'namespace' NCName '=' ) ? URILiteral ( 'at' URILiteral ( ',' URILiteral ) * ) ?
 NamespaceDecl ::= 'declare' 'namespace' NCName '=' URILiteral
 DefaultNamespaceDecl ::= 'declare' 'default' ( 'element' | 'function' ) 'namespace' URILiteral
-AnnotatedDecl ::= XQUF_UpdatingFunctionDecl | ( XQUF_CompatibilityAnnotatedDecl | ( 'declare' Annotation * ( VarDecl | FunctionDecl ) ) )
+AnnotatedDecl ::= 'declare' Annotation * ( VarDecl | FunctionDecl )
 Annotation ::= '%' EQName ( '(' Literal ( ',' Literal ) * ')' ) ?
 VarDecl ::= 'variable' '$' VarName TypeDeclaration ? ( ':=' VarValue | 'external' ( ':=' VarDefaultValue ) ? )
 VarValue ::= ExprSingle
@@ -95,7 +95,7 @@ InstanceofExpr ::= TreatExpr ( 'instance' 'of' SequenceType ) ?
 TreatExpr ::= CastableExpr ( 'treat' 'as' SequenceType ) ?
 CastableExpr ::= CastExpr ( 'castable' 'as' SingleType ) ?
 CastExpr ::= ArrowExpr ( 'cast' 'as' SingleType ) ?
-ArrowExpr ::= UnaryExpr ( '=>' ArrowFunctionSpecifier ArgumentList ) *
+ArrowExpr ::= XQUF_TransformWithExpr | ( UnaryExpr ( '=>' ArrowFunctionSpecifier ArgumentList ) * )
 UnaryExpr ::= ( '-' | '+' ) * ValueExpr
 ValueExpr ::= ValidateExpr | ExtensionExpr | SimpleMapExpr
 GeneralComp ::= '=' | '!=' | '<' | '<=' | '>' | '>='
@@ -242,9 +242,8 @@ XQUF_TransformExpr ::= 'copy' XQUF_CopyBindingList 'modify' ExprSingle 'return' 
 XQUF_CopyBindingList ::= XQUF_CopyBinding ( ',' XQUF_CopyBinding ) *
 XQUF_CopyBinding ::= '$' VarName ':=' ExprSingle
 XQUF_UpdatingFunctionCall ::= 'invoke' 'updating' ExprSingle ArgumentList
-XQUF_CompatibilityAnnotatedDecl ::= 'declare' 'updating' 'function' EQName '(' ParamList ? ')' ( 'as' SequenceType ) ? ( FunctionBody | 'external' )
-XQUF_RevalidationDecl ::= 'declare' 'revalidation' ( 'strict' | 'lax' | 'skip' )
-XQUF_UpdatingFunctionDecl ::= 'declare' 'updating' 'function' EQName '(' ParamList ? ')' ( 'as' SequenceType ) ? FunctionBody 
+XQUF_TransformWithExpr ::= UnaryExpr ( '=>' ArrowFunctionSpecifier ArgumentList ) * 'transform' 'with' '{' Expr ? '}'
+XQUF_RevalidationDecl ::= 'declare' 'revalidation' ( 'strict' | 'lax' | 'skip' ) 
 <?TOKENS?>
 
 IntegerLiteral ::= Digits
@@ -286,8 +285,8 @@ DelimitingChar ::= NonNCNameChar | '-' | '.'
 DelimitingChar \\ DecimalLiteral DoubleLiteral IntegerLiteral
 NonNCNameChar \\ URIQualifiedName NCName^Token QName^Token 'NaN' 'allowing' 'ancestor' 'ancestor-or-self' 'and' 'array' 'as' 'ascending' 'at' 'attribute' 'base-uri' 'boundary-space' 'by' 'case' 'cast' 'castable' 'catch' 'child' 'collation' 'comment' 'construction' 'context' 'copy-namespaces' 'count' 'decimal-format' 'decimal-separator' 'declare' 'default' 'descendant' 'descendant-or-self' 'descending' 'digit' 'div' 'document' 'document-node' 'element' 'else' 'empty' 'empty-sequence' 'encoding' 'end' 'eq' 'every' 'except' 'exponent-separator' 'external' 'following' 'following-sibling' 'for' 'function' 'ge' 'greatest' 'group' 'grouping-separator' 'gt' 'idiv' 'if' 'import' 'in' 'infinity' 'inherit' 'instance' 'intersect' 'is' 'item' 'lax' 'le' 'least' 'let' 'lt' 'map' 'minus-sign' 'mod' 'module' 'namespace' 'namespace-node' 'ne' 'next' 'no-inherit' 'no-preserve' 'node' 'of' 'only' 'option' 'or' 'order' 'ordered' 'ordering' 'parent' 'pattern-separator' 'per-mille' 'percent' 'preceding' 'preceding-sibling' 'preserve' 'previous' 'processing-instruction' 'return' 'satisfies' 'schema' 'schema-attribute' 'schema-element' 'self' 'sliding' 'some' 'stable' 'start' 'strict' 'strip' 'switch' 'text' 'then' 'to' 'treat' 'try' 'tumbling' 'type' 'typeswitch' 'union' 'unordered' 'validate' 'variable' 'version' 'when' 'where' 'window' 'xquery' 'zero-digit' 'update' 'insert' 'delete' 'replace' 'rename' 'value' 'into' 'with' 'insert' 'delete' 'replace' 'rename' 'copy' 'modify' 'updating' 'revalidation' 'skip' 'value' 'of' 'into' 'before' 'after' 'first' 'last' 'with' 'node' 'nodes' 'invoke'
 '*' << Wildcard
-NCName^Token << 'and' 'ascending' 'case' 'cast' 'castable' 'collation' 'count' 'default' 'descending' 'div' 'else' 'empty' 'end' 'eq' 'except' 'for' 'ge' 'group' 'gt' 'idiv' 'instance' 'intersect' 'is' 'le' 'let' 'lt' 'mod' 'ne' 'only' 'or' 'order' 'return' 'satisfies' 'stable' 'start' 'to' 'treat' 'union' 'where' 'with' 'copy' 'modify' 'after' 'before' 'first' 'last' 'node' 'nodes' 'of' 'updating' 'revalidation' 'skip' 'invoke'
-QName^Token << 'ancestor' 'ancestor-or-self' 'and' 'array' 'ascending' 'attribute' 'case' 'cast' 'castable' 'child' 'collation' 'comment' 'count' 'declare' 'default' 'descendant' 'descendant-or-self' 'descending' 'div' 'document' 'document-node' 'element' 'else' 'empty' 'empty-sequence' 'end' 'eq' 'every' 'except' 'following' 'following-sibling' 'for' 'function' 'ge' 'group' 'gt' 'idiv' 'if' 'import' 'instance' 'intersect' 'is' 'item' 'le' 'let' 'lt' 'map' 'mod' 'module' 'namespace' 'namespace-node' 'ne' 'node' 'only' 'or' 'order' 'ordered' 'parent' 'preceding' 'preceding-sibling' 'processing-instruction' 'return' 'satisfies' 'schema-attribute' 'schema-element' 'self' 'some' 'stable' 'start' 'switch' 'text' 'to' 'treat' 'try' 'typeswitch' 'union' 'unordered' 'validate' 'where' 'xquery' 'with' 'copy' 'modify' 'after' 'before' 'first' 'last' 'node' 'nodes' 'of' 'updating' 'revalidation' 'skip' 'invoke'
+NCName^Token << 'and' 'ascending' 'case' 'cast' 'castable' 'collation' 'count' 'default' 'descending' 'div' 'else' 'empty' 'end' 'eq' 'except' 'for' 'ge' 'group' 'gt' 'idiv' 'instance' 'intersect' 'is' 'le' 'let' 'lt' 'mod' 'ne' 'only' 'or' 'order' 'return' 'satisfies' 'stable' 'start' 'to' 'treat' 'union' 'where' 'with' 'transform' 'copy' 'modify' 'after' 'before' 'first' 'last' 'node' 'nodes' 'of' 'updating' 'revalidation' 'skip' 'invoke'
+QName^Token << 'ancestor' 'ancestor-or-self' 'and' 'array' 'ascending' 'attribute' 'case' 'cast' 'castable' 'child' 'collation' 'comment' 'count' 'declare' 'default' 'descendant' 'descendant-or-self' 'descending' 'div' 'document' 'document-node' 'element' 'else' 'empty' 'empty-sequence' 'end' 'eq' 'every' 'except' 'following' 'following-sibling' 'for' 'function' 'ge' 'group' 'gt' 'idiv' 'if' 'import' 'instance' 'intersect' 'is' 'item' 'le' 'let' 'lt' 'map' 'mod' 'module' 'namespace' 'namespace-node' 'ne' 'node' 'only' 'or' 'order' 'ordered' 'parent' 'preceding' 'preceding-sibling' 'processing-instruction' 'return' 'satisfies' 'schema-attribute' 'schema-element' 'self' 'some' 'stable' 'start' 'switch' 'text' 'to' 'treat' 'try' 'typeswitch' 'union' 'unordered' 'validate' 'where' 'xquery' 'with' 'transform' 'copy' 'modify' 'after' 'before' 'first' 'last' 'node' 'nodes' 'of' 'updating' 'revalidation' 'skip' 'invoke'
 'update' >> NCName^Token QName^Token
 'insert' >> NCName^Token QName^Token
 'delete' >> NCName^Token QName^Token

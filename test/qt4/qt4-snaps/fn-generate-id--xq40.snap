@@ -1,13 +1,5 @@
 [
   {
-    "testCase": "generate-id-007",
-    "outcome": "parse-failed"
-  },
-  {
-    "testCase": "generate-id-011",
-    "outcome": "parse-failed"
-  },
-  {
     "testCase": "generate-id-014",
     "outcome": "parse-failed"
   },

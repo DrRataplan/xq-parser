@@ -88,34 +88,21 @@ export const xqufMutations: Mutation[] = [
 		],
 	},
 
-	// AnnotatedDecl: add CompatibilityAnnotation support
-	// XQUF 3.0 §4.2:
-	//   AnnotatedDecl ::= "declare" (CompatibilityAnnotation | Annotation)* (VarDecl | FunctionDecl)
-	//   CompatibilityAnnotation ::= "updating"
-	// The base grammar's AnnotatedDecl ::= "declare" Annotation* (VarDecl | FunctionDecl)
-	// already handles %updating via Annotation ::= '%' EQName (...).
-	// We add CompatibilityAnnotation as an alternative in the Annotation* slot
-	// by amending the AnnotatedDecl rule to also accept bare 'updating'.
+	// XQUF 3.0 TransformWithExpr: `ArrowExpr 'transform' 'with' '{' Expr? '}'`.
 	{
-		where: 'AnnotatedDecl',
-		name: 'XQUF_CompatibilityAnnotatedDecl',
+		where: 'ArrowExpr',
+		name: 'XQUF_TransformWithExpr',
 		additionalRules: [
-			// Bare 'updating' keyword before 'function' — backwards compat with XQUF 1.0
-			`XQUF_CompatibilityAnnotatedDecl ::= 'declare' 'updating' 'function' EQName '(' ParamList ? ')' ( 'as' SequenceType ) ? ( FunctionBody | 'external' )`,
+			`XQUF_TransformWithExpr ::= UnaryExpr ( '=>' ArrowFunctionSpecifier ArgumentList )* 'transform' 'with' '{' Expr ? '}'`,
 		],
 	},
 
+	// Updating functions are declared with the %updating annotation, which the base
+	// grammar's Annotation* already handles. The deprecated bare `declare updating function`
+	// form from XQUF 1.0 is intentionally not supported.
 	{
 		where: 'Setter',
 		name: 'XQUF_RevalidationDecl',
 		additionalRules: [`XQUF_RevalidationDecl ::= 'declare' 'revalidation' ( 'strict' | 'lax' | 'skip' )`],
-	},
-
-	{
-		where: 'AnnotatedDecl',
-		name: 'XQUF_UpdatingFunctionDecl',
-		additionalRules: [
-			`XQUF_UpdatingFunctionDecl ::= 'declare' 'updating' 'function' EQName '(' ParamList ? ')' ( 'as' SequenceType ) ? FunctionBody`,
-		],
 	},
 ];

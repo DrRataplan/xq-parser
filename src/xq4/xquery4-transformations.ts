@@ -1,4 +1,4 @@
-import type { Mutation, TokenMutation } from './mutations.ts';
+import type { Mutation, TokenMutation } from '../mutations.ts';
 
 // In XQuery 3.1 the contextual GLALR lexer naturally allows XQUF/eXist soft
 // keywords (those in NCName^Token <<) to be used as function names when they
@@ -28,6 +28,7 @@ export const xqufFunctionNameKeywordsXQ4: string[] = [
 	'revalidation',
 	'skip',
 	'with',
+	'transform',
 ];
 
 // eXist-DB keywords that need the same treatment in XQ4.
@@ -128,7 +129,7 @@ const xqufHardKeywords: string[] = [
 	'invoke',
 ];
 
-const xqufSoftKeywords: string[] = ['with'];
+const xqufSoftKeywords: string[] = ['with', 'transform'];
 
 export const xqufTokenMutationsXQ4: TokenMutation[] = [
 	{ where: 'QNameOrKeywordDelimiter', tokens: [...xqufHardKeywords, ...xqufSoftKeywords] },
@@ -140,7 +141,7 @@ export const xqufMutationsXQ4: Mutation[] = [
 		where: 'Keyword',
 		name: 'XQUF_ReservedName',
 		additionalRules: [
-			`XQUF_ReservedName ::= 'insert' | 'delete' | 'replace' | 'rename' | 'copy' | 'modify' | 'updating' | 'revalidation' | 'skip' | 'of' | 'into' | 'before' | 'after' | 'first' | 'last' | 'node' | 'nodes' | 'invoke' | 'with'`,
+			`XQUF_ReservedName ::= 'insert' | 'delete' | 'replace' | 'rename' | 'copy' | 'modify' | 'updating' | 'revalidation' | 'skip' | 'of' | 'into' | 'before' | 'after' | 'first' | 'last' | 'node' | 'nodes' | 'invoke' | 'with' | 'transform'`,
 		],
 	},
 
@@ -148,7 +149,7 @@ export const xqufMutationsXQ4: Mutation[] = [
 	{
 		where: 'NCName',
 		name: 'XQUF_NCName',
-		additionalRules: [`XQUF_NCName ::= 'with'`],
+		additionalRules: [`XQUF_NCName ::= 'with' | 'transform'`],
 	},
 
 	// ExprSingle: inject XQUF update expressions
@@ -182,21 +183,33 @@ export const xqufMutationsXQ4: Mutation[] = [
 		],
 	},
 
+	// Computed constructor names (`element last {}`) list their permitted keywords
+	// explicitly in the grammar, so the XQUF soft keywords must be added there too.
+	{
+		where: 'CompNodeName',
+		name: 'XQUF_CompNodeName',
+		additionalRules: [`XQUF_CompNodeName ::= 'copy' | 'modify' | 'updating' | 'revalidation' | 'skip' | 'of' | 'before' | 'after' | 'first' | 'last' | 'nodes' | 'invoke' | 'transform'`],
+	},
+	{
+		where: 'CompNodeNCName',
+		name: 'XQUF_CompNodeNCName',
+		additionalRules: [`XQUF_CompNodeNCName ::= 'copy' | 'modify' | 'updating' | 'revalidation' | 'skip' | 'of' | 'before' | 'after' | 'first' | 'last' | 'nodes' | 'invoke' | 'transform'`],
+	},
+
+	// XQUF 3.0 TransformWithExpr: `ArrowExpr 'transform' 'with' '{' Expr? '}'`.
+	// In the spec it sits just above CastExpr in precedence.
+	{
+		where: 'ArrowExpr',
+		name: 'XQUF_TransformWithExpr',
+		additionalRules: [
+			`XQUF_TransformWithExpr ::= UnaryExpr ( SequenceArrowTarget | MappingArrowTarget )* 'transform' 'with' '{' Expr ? '}'`,
+		],
+	},
+
 	// Setter: RevalidationDecl
 	{
 		where: 'Setter',
 		name: 'XQUF_RevalidationDecl',
 		additionalRules: [`XQUF_RevalidationDecl ::= 'declare' 'revalidation' ( 'strict' | 'lax' | 'skip' )`],
-	},
-
-	// FunctionDecl: %updating annotation is already handled by XQuery 4's
-	// Annotation* in FunctionDecl. The bare 'updating' keyword compat form
-	// needs a separate rule since XQuery 4 has no AnnotatedDecl.
-	{
-		where: 'FunctionDecl',
-		name: 'XQUF_UpdatingFunctionDecl',
-		additionalRules: [
-			`XQUF_UpdatingFunctionDecl ::= 'declare' 'updating' 'function' UnreservedFunctionEQName '(' ParamListWithDefaults ? ')' TypeDeclaration ? ( FunctionBody | 'external' )`,
-		],
 	},
 ];

@@ -10,5 +10,9 @@
   {
     "testCase": "map-put-027",
     "outcome": "parse-failed"
+  },
+  {
+    "testCase": "map-put-029",
+    "outcome": "parse-failed"
   }
 ]
