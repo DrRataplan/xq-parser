@@ -78,5 +78,45 @@
   {
     "testCase": "annotation-assertion-40-05",
     "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-20",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-21",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-22",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-23",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-24",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-25",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-26",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-27",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-28",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "annotation-assertion-40-29",
+    "outcome": "parse-failed"
   }
 ]

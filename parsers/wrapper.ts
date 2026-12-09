@@ -1,5 +1,5 @@
 import { NonTerminal, Terminal, type Node } from '../shared/Node.ts';
-import Handler from '../shared/Handler.ts';
+import Handler, { type NameResolvers } from '../shared/Handler.ts';
 import { ParseTreeBuilder } from './XQuery-31-full.ts';
 
 // Locally declare the needed types so we can just ducktype them in when using them
@@ -16,8 +16,8 @@ type Parser<TParseMethod extends string> = {
 
 type BottomUpEventHandler = {
 	reset(input: string): void;
-	nonterminal(name: string, begin: number, end: number, count: number): void;
-	terminal(name: string, begin: number, end: number): void;
+	nonterminal(id: number | string, begin: number, end: number, count: number): void;
+	terminal(id: number | string, begin: number, end: number): void;
 };
 
 type ParseException = any;
@@ -33,7 +33,7 @@ function offsetToCoords(text: string, offset: number) {
 }
 
 export default function makeWrapper<TParseMethod extends string>(
-	ParserImpl: new (source: string, parsingEventHandler: BottomUpEventHandler) => Parser<TParseMethod>,
+	ParserImpl: (new (source: string, parsingEventHandler: BottomUpEventHandler) => Parser<TParseMethod>) & Partial<NameResolvers>,
 	parseMethod: TParseMethod,
 	ParseExceptionImpl: new (b: number, e: number, s: number, o: number, x: number) => ParseException
 ): WrappedParser {
@@ -60,7 +60,7 @@ export default function makeWrapper<TParseMethod extends string>(
 			});
 		}
 
-		const handler = new Handler();
+		const handler = new Handler(ParserImpl.getNonterminalName ? (ParserImpl as NameResolvers) : null);
 
 		ptb.serialize(handler);
 		return {

@@ -223,6 +223,7 @@ export default function applyMutations(
 	// that have already committed the parser to an update expression.
 	const softKeywordsForNames = [
 		'with',
+		'transform',
 		'copy',
 		'modify',
 		'after',

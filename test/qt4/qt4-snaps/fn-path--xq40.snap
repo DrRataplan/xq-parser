@@ -1,17 +1,5 @@
 [
   {
-    "testCase": "path011",
-    "outcome": "parse-failed"
-  },
-  {
-    "testCase": "path012",
-    "outcome": "parse-failed"
-  },
-  {
-    "testCase": "path013",
-    "outcome": "parse-failed"
-  },
-  {
     "testCase": "path014",
     "outcome": "parse-failed"
   }

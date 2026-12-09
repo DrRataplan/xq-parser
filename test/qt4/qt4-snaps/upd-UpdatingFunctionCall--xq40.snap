@@ -1,0 +1,7 @@
+[
+  {
+    "testCase": "upd-invoke-updating-033",
+    "outcome": "parse-succeeded",
+    "expectedCode": "XPST0003"
+  }
+]

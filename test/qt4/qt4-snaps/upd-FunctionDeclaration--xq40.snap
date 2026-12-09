@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "testCase": "id-function-declaration-001",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-003",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-004",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-005",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-006",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-008",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-010",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-012",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-015",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-016",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-017",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-102",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-103",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-104",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-110",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-111",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-112",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-113",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-114",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-115",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-116",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-117",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-118",
+    "outcome": "parse-failed"
+  },
+  {
+    "testCase": "id-function-declaration-119",
+    "outcome": "parse-failed"
+  }
+]
